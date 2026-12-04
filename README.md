@@ -41,7 +41,7 @@ Nama folder dan nama di dalam skill dipertahankan apa adanya (`stickman-world-un
 
 ## Catatan
 
-- Beberapa aset biner (lembar referensi `.webp`, contoh audio `.mp3`, dan modul `.wasm`) belum termasuk dalam snapshot ini.
+- Aset biner lengkap (33 file: lembar referensi `.webp`, contoh audio `.mp3`, dan modul `.wasm`) disimpan sebagai teks **base64** (file `.b64` di samping file aslinya) karena jalur unggah snapshot hanya menerima file teks. Pulihkan dengan satu perintah dari root repo: `node restore-assets.mjs` (butuh Node.js saja, tanpa dependensi). File `.b64` tidak dihapus. `meshgen.wasm` juga bisa dibuat ulang dari `engine/wasm/meshgen.ts` dengan AssemblyScript — lihat `engine/wasm/build.mjs`.
 - Skill ini terus diperbaiki versi demi versi; hanya penambahan yang dilakukan, tidak ada bagian lama yang dihapus.
 
 ## Kredit
