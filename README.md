@@ -1,49 +1,49 @@
 # Melek Ilmu Stickman Shorts — Claude Skill
 
-Skill Claude untuk membuat video short animasi vertikal (9:16) bergaya stickman 3D — karakter berkepala bundar, pipi merona, dan dunia kartun 3D — untuk channel **Melek Ilmu**.
+A Claude skill for producing vertical (9:16) animated stickman shorts with round-headed 3D characters, blushing cheeks, and a stylized 3D cartoon world — built from the real production workflow of the Indonesian educational channel **Melek Ilmu**.
 
-> **English summary:** A Claude skill for producing vertical (9:16) animated stickman shorts with cute 3D characters — idea, script, narration, and a finished MP4 — built from the real production workflow of the Indonesian educational channel Melek Ilmu.
+> **Note:** the skill itself is written in Indonesian, because it produces Indonesian videos — scripts, narration, hooks, and on-screen text are all in Indonesian. This README is in English so anyone can understand what the skill does and how to use it.
 
-## Isi repo
+## What's in this repo
 
-- `stickman-world-unstoppable-short-v2.2.14/` — skill versi **v2.2.14** (terbaru):
-  - `SKILL.md` — panduan utama skill (alur intake → ide → naskah → bangun video → render + finish)
-  - `engine/` — mesin render 3D (Node.js, tanpa GPU) beserta kamera, karakter, dan motion graphics
-  - `tools/` — perkakas pendukung (audio, render, QA frame, pengukur gerak)
-  - `references/` — catatan pola: kamera, karakter, properti 3D, genre, dan pola video
-  - `example/` — contoh cerita demo
+- `stickman-world-unstoppable-short-v2.2.14/` — the skill, version **v2.2.14** (latest):
+  - `SKILL.md` — the main guide (flow: intake → idea → script → build video → render + finish)
+  - `engine/` — the 3D render engine (Node.js, no GPU needed), with camera, characters, and motion graphics
+  - `tools/` — helpers (audio, rendering, frame QA, motion measurement)
+  - `references/` — pattern notes: camera, characters, 3D props, genres, and video patterns
+  - `example/` — demo story examples
 
-Nama folder dan nama di dalam skill dipertahankan apa adanya (`stickman-world-unstoppable-short-v2.2.14`).
+The folder name and the name inside the skill are kept as-is (`stickman-world-unstoppable-short-v2.2.14`).
 
-## Yang bisa dibuat skill ini
+## What this skill can make
 
-- Video edukasi singkat (matematika, adab, motivasi agama, dan lainnya) format 9:16
-- Dialog dua karakter (tanya-jawab) dengan suara yang berbeda tiap karakter
-- Video perbandingan layar belah dua (VS explainer)
-- Adegan sholat dengan gerakan takbir sampai salam (v3.7+ / v2.2.14)
-- Karakter 3D dengan kostum, topi, rambut, ekspresi, dan pose yang beragam
-- Motion graphics, teks kinetik, dan lip-sync mengikuti narasi
-- Render tanpa GPU (fallback renderer Node.js)
+- Short educational videos (maths, manners/adab, religious motivation, and more) in 9:16
+- Two-character dialogues (Q&A) with a different voice per character
+- Split-screen comparison videos (VS explainers)
+- Prayer scenes with the full sequence from takbir to salam (v2.2.14)
+- 3D characters with varied costumes, hats, hair, expressions, and poses
+- Motion graphics, kinetic text, and lip-sync that follows the narration
+- GPU-free rendering (Node.js fallback renderer)
 
-## Aturan khas skill ini
+## Signature rules of this skill
 
-- **Kerapian karakter (v2.2.14):** semua karakter — anak kecil sampai orang tua — harus rapih; yang tidak rapih dihapus, bukan dibiarkan. Rambut tersisir rapih; saat sholat, karakter lelaki memakai kopeah + sarung.
-- **Perlihatkan barangnya:** saat menjelaskan sesuatu, tampilkan bendanya, bukan cuma dibicarakan.
-- **Tidak ada yang melayang:** karakter duduk di kursi, rambut menempel di kepala, pohon yang jadi fokus memperlihatkan akarnya.
-- **Tanpa judul di dalam video** dan tanpa penyebutan nomor episode di audio.
-- Video ditutup dengan pertanyaan ke penonton + ajakan menulis di kolom komentar.
+- **Neat characters (v2.2.14):** every character — children to the elderly — must look neat; anything untidy is removed, not left in. Hair is combed tidy; in prayer scenes, male characters wear a kopeah (cap) + sarung.
+- **Show the thing itself:** when explaining something, show the actual object — don't just talk about it.
+- **Nothing floats:** characters sit on chairs, hair stays on heads, a tree in focus shows its roots.
+- **No title inside the video**, and no episode number spoken in the audio.
+- Every video closes with a question for viewers + an invitation to write in the comments.
 
-## Cara memakai
+## How to use
 
-1. Pasang folder `stickman-world-unstoppable-short-v2.2.14` sebagai skill di Claude (atau impor berkas `.skill` dengan nama yang sama).
-2. Minta Claude membuat video short: beri topik, dan skill akan memandu dari ide, naskah, narasi, sampai render MP4.
-3. Render memakai Node.js; tanpa GPU tetap bisa lewat fallback renderer.
+1. Install the `stickman-world-unstoppable-short-v2.2.14` folder as a skill in Claude (or import the `.skill` file of the same name).
+2. Ask Claude to make a short video: give it a topic, and the skill guides it from idea, script, and narration to a rendered MP4.
+3. Rendering uses Node.js; no GPU is needed thanks to the fallback renderer.
 
-## Catatan
+## Notes
 
-- Aset biner lengkap (33 file: lembar referensi `.webp`, contoh audio `.mp3`, dan modul `.wasm`) disimpan sebagai teks **base64** (file `.b64` di samping file aslinya) karena jalur unggah snapshot hanya menerima file teks. Pulihkan dengan satu perintah dari root repo: `node restore-assets.mjs` (butuh Node.js saja, tanpa dependensi). File `.b64` tidak dihapus. `meshgen.wasm` juga bisa dibuat ulang dari `engine/wasm/meshgen.ts` dengan AssemblyScript — lihat `engine/wasm/build.mjs`.
-- Skill ini terus diperbaiki versi demi versi; hanya penambahan yang dilakukan, tidak ada bagian lama yang dihapus.
+- The complete binary assets (33 files: `.webp` reference sheets, `.mp3` audio examples, and the `.wasm` module) are stored as **base64** text (`.b64` files next to the originals) because the snapshot upload route only accepts text files. Restore them with one command from the repo root: `node restore-assets.mjs` (Node.js only, no dependencies). The `.b64` files are kept. `meshgen.wasm` can also be rebuilt from `engine/wasm/meshgen.ts` with AssemblyScript — see `engine/wasm/build.mjs`.
+- This skill keeps improving version by version; only additions are made, nothing old is removed.
 
-## Kredit
+## Credit
 
-Dibuat dan dipakai untuk channel **Melek Ilmu** (GitHub: [@shadowxrimuru](https://github.com/shadowxrimuru)).
+Built and used for the **Melek Ilmu** channel (GitHub: [@shadowxrimuru](https://github.com/shadowxrimuru)).
