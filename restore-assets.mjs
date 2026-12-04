@@ -1,18 +1,21 @@
 // restore-assets.mjs — kembalikan aset biner skill dari versi base64 (.b64) ke file aslinya.
 // Kenapa file .b64 ada: repo ini diunggah lewat jalur snapshot yang hanya menerima file teks (UTF-8),
-// jadi 33 aset biner (gambar referensi .webp, contoh audio .mp3, dan meshgen.wasm) disimpan sebagai base64.
+// jadi aset biner (gambar referensi .webp, foto sumber .jpg, contoh audio .mp3, dan meshgen.wasm)
+// disimpan sebagai base64.
 // Cara pakai (dari root repo):  node restore-assets.mjs
-// Skrip ini membaca setiap file *.b64 di bawah folder skill, men-decode base64, dan menulis file aslinya
+// Skrip ini membaca setiap file *.b64 di bawah root repo, men-decode base64, dan menulis file aslinya
 // (nama sama tanpa akhiran .b64). File .b64 tidak dihapus. Node.js saja, tanpa dependensi.
-// English: restores the skill's binary assets from their base64 (.b64) text copies. Run: node restore-assets.mjs
+// English: restores the skill's binary assets from their base64 (.b64) text copies — all version
+// folders in this repo. Run from the repo root: node restore-assets.mjs
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), 'stickman-world-unstoppable-short-v2.2.14');
+const root = dirname(fileURLToPath(import.meta.url));
 
 async function walk(dir, out = []) {
   for (const e of await readdir(dir, { withFileTypes: true })) {
+    if (e.name === '.git') continue;
     const p = join(dir, e.name);
     if (e.isDirectory()) await walk(p, out);
     else if (e.name.endsWith('.b64')) out.push(p);
