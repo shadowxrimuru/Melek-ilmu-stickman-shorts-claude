@@ -6,14 +6,20 @@ A Claude skill for producing vertical (9:16) animated stickman shorts with round
 
 ## What's in this repo
 
-- `stickman-world-unstoppable-short-v2.2.14/` — the skill, version **v2.2.14** (latest):
+- `stickman-world-unstoppable-short-v2.2.15/` — the skill, version **v2.2.15** (latest):
   - `SKILL.md` — the main guide (flow: intake → idea → script → build video → render + finish)
   - `engine/` — the 3D render engine (Node.js, no GPU needed), with camera, characters, and motion graphics
   - `tools/` — helpers (audio, rendering, frame QA, motion measurement)
   - `references/` — pattern notes: camera, characters, 3D props, genres, and video patterns
   - `example/` — demo story examples
+- `stickman-world-unstoppable-short-v2.2.14/` — the previous version, kept as-is.
 
-The folder name and the name inside the skill are kept as-is (`stickman-world-unstoppable-short-v2.2.14`).
+The folder name and the name inside the skill are kept as-is (`stickman-world-unstoppable-short-v2.2.15`).
+
+## What's new in v2.2.15
+
+- The hair reference sheet (`references/sheets-v2.2/06-hair.webp`) is replaced with Ade's own sheet, "Berbagai Macam Gaya Rambut Rapi" — 12 neat male styles + 12 neat female styles. The original photo Ade sent is included as `06-hair-sumber-ade.jpg`.
+- `SKILL.md` updated (hair-sheet reference, character neatness notes, and sheet notes).
 
 ## What this skill can make
 
@@ -35,13 +41,17 @@ The folder name and the name inside the skill are kept as-is (`stickman-world-un
 
 ## How to use
 
-1. Install the `stickman-world-unstoppable-short-v2.2.14` folder as a skill in Claude (or import the `.skill` file of the same name).
+1. Install the `stickman-world-unstoppable-short-v2.2.15` folder as a skill in Claude (or import the `.skill` file of the same name).
 2. Ask Claude to make a short video: give it a topic, and the skill guides it from idea, script, and narration to a rendered MP4.
 3. Rendering uses Node.js; no GPU is needed thanks to the fallback renderer.
 
+## Premium version
+
+A premium version of this skill is available on Agensi.io: https://agensi.io/creators/ade-nurcahya-dandika — it adds an exclusive 10-minute quick-start guide (idea to first video: a starter prompt, a pre-render checklist, and 5 common problems + fixes) that is not in this free repo. The free version here stays free and complete.
+
 ## Notes
 
-- The complete binary assets (33 files: `.webp` reference sheets, `.mp3` audio examples, and the `.wasm` module) are stored as **base64** text (`.b64` files next to the originals) because the snapshot upload route only accepts text files. Restore them with one command from the repo root: `node restore-assets.mjs` (Node.js only, no dependencies). The `.b64` files are kept. `meshgen.wasm` can also be rebuilt from `engine/wasm/meshgen.ts` with AssemblyScript — see `engine/wasm/build.mjs`.
+- The complete binary assets (34 files: `.webp` reference sheets, the `.jpg` hair-sheet source photo, `.mp3` audio examples, and the `.wasm` module) are stored as **base64** text (`.b64` files next to the originals) because the snapshot upload route only accepts text files. Restore them with one command from the repo root: `node restore-assets.mjs` (Node.js only, no dependencies) — it restores the assets of every version folder in this repo. The `.b64` files are kept. `meshgen.wasm` can also be rebuilt from `engine/wasm/meshgen.ts` with AssemblyScript — see `engine/wasm/build.mjs`.
 - This skill keeps improving version by version; only additions are made, nothing old is removed.
 
 ## Credit
